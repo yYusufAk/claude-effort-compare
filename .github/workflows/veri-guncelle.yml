@@ -1,0 +1,52 @@
+# Haftada bir veriyi Artificial Analysis'ten çeker; değiştiyse grafikleri yeniden çizip commit eder.
+# Weekly: fetches the data from Artificial Analysis; if it changed, re-renders the chart images and commits.
+# Gerekli / requires: repo secret AA_API_KEY (Settings → Secrets and variables → Actions)
+name: Veriyi güncelle / Update data
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Veriyi çek / fetch data
+        run: node scripts/fetch-aa.mjs
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+
+      - name: Değişti mi? / changed?
+        id: diff
+        run: git diff --quiet -- data/ || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Grafik görüntüleri / chart images
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python scripts/screenshots.py
+
+      - name: Commit
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/img
+          git commit -m "Veri güncellendi / data updated"
+          git push

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 5.5: effort seviyesine göre zekâ, maliyet ve hız</title>
+<meta name="description" content="Claude Opus 5.5, Sonnet 5.5 ve Haiku 5.5'in effort seviyelerine göre zekâ, maliyet ve hız karşılaştırması. Veri: Artificial Analysis.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="cz" id="main">
+  <nav class="cz-lang" aria-label="Dil / Language">
+    <button type="button" data-lang="tr">TR</button>
+    <button type="button" data-lang="en">EN</button>
+  </nav>
+
+  <header id="ozet">
+    <h1 class="cz-title" data-i18n="title"></h1>
+    <p class="cz-lede" id="lede"></p>
+    <p class="cz-sub" id="sub"></p>
+  </header>
+
+  <section class="cz-card" id="ne-zaman">
+    <h2 data-i18n="rec.h"></h2>
+    <p class="cz-note" data-i18n="rec.note"></p>
+    <div class="cz-recs" id="recs"></div>
+  </section>
+
+  <section class="cz-card" id="zeka">
+    <h2 data-i18n="zeka.h"></h2>
+    <p class="cz-note" data-i18n="zeka.note"></p>
+    <ul class="cz-legend" data-legend="models"></ul>
+    <div class="cz-chart" id="chart-int"></div>
+  </section>
+
+  <section class="cz-card" id="maliyet">
+    <h2 data-i18n="maliyet.h"></h2>
+    <p class="cz-note" data-i18n="maliyet.note"></p>
+    <ul class="cz-legend" data-legend="models"></ul>
+    <div class="cz-chart" id="chart-cost"></div>
+  </section>
+
+  <section class="cz-card" id="hiz">
+    <h2 data-i18n="hiz.h"></h2>
+    <p class="cz-note" id="hiz-note"></p>
+    <ul class="cz-legend" data-legend="models"></ul>
+    <div class="cz-chart" id="chart-speed"></div>
+  </section>
+
+  <section class="cz-card" id="harita">
+    <h2 data-i18n="harita.h"></h2>
+    <p class="cz-note" data-i18n="harita.note"></p>
+    <ul class="cz-legend" data-legend="map"></ul>
+    <div class="cz-chart cz-chart-map" id="chart-map"></div>
+  </section>
+
+  <section class="cz-card" id="oran">
+    <h2 data-i18n="oran.h"></h2>
+    <p class="cz-note" data-i18n="oran.note"></p>
+    <ul class="cz-legend" data-legend="models"></ul>
+    <div class="cz-chart cz-chart-ratio" id="chart-ratio"></div>
+  </section>
+
+  <section class="cz-card" id="mantikli">
+    <h2 data-i18n="mantikli.h"></h2>
+    <p class="cz-note" data-i18n="mantikli.note"></p>
+    <div class="cz-table-wrap">
+      <table class="cz-table">
+        <thead><tr>
+          <th scope="col" data-i18n="th.model"></th><th scope="col" data-i18n="th.effort"></th>
+          <th scope="col" class="num" data-i18n="th.intel"></th><th scope="col" class="num" data-i18n="th.cost"></th>
+          <th scope="col" class="num" data-i18n="th.plusPts"></th><th scope="col" class="num" data-i18n="th.plusUsd"></th>
+          <th scope="col" class="num" data-i18n="th.perPt"></th>
+        </tr></thead>
+        <tbody id="frontier-body"></tbody>
+      </table>
+    </div>
+    <h3 class="cz-h3" data-i18n="mantikli.avoid"></h3>
+    <ul class="cz-list" id="better-list"></ul>
+  </section>
+
+  <section class="cz-card" id="tablo">
+    <h2 data-i18n="tablo.h"></h2>
+    <div class="cz-table-wrap">
+      <table class="cz-table">
+        <thead><tr>
+          <th scope="col" data-i18n="th.model"></th><th scope="col" data-i18n="th.effort"></th>
+          <th scope="col" class="num" data-i18n="th.intel"></th><th scope="col" class="num" data-i18n="th.cost"></th>
+          <th scope="col" class="num" data-i18n="th.task"></th><th scope="col" class="num" data-i18n="th.ppp"></th>
+          <th scope="col" class="num" data-i18n="th.ttfa"></th><th scope="col" class="num" data-i18n="th.tps"></th>
+        </tr></thead>
+        <tbody id="all-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="cz-notes" id="notlar">
+    <summary data-i18n="notes.h"></summary>
+    <dl>
+      <dt data-i18n="def.intel.t"></dt><dd data-i18n="def.intel.d"></dd>
+      <dt data-i18n="def.cost.t"></dt><dd data-i18n="def.cost.d"></dd>
+      <dt data-i18n="def.speed.t"></dt><dd data-i18n="def.speed.d"></dd>
+      <dt data-i18n="def.effort.t"></dt><dd data-i18n="def.effort.d"></dd>
+      <dt data-i18n="def.front.t"></dt><dd data-i18n="def.front.d"></dd>
+      <dt data-i18n="def.src.t"></dt><dd data-i18n-html="def.src.d"></dd>
+    </dl>
+  </details>
+
+  <footer class="cz-foot" data-i18n-html="foot"></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="data/claude55.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

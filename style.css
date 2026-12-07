@@ -1,0 +1,115 @@
+:root {
+  color-scheme: light;
+  --bg: #f9f9f9;
+  --panel: #ffffff;
+  --fg: #191919;
+  --muted: #666666;
+  --line: #e7e7e7;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --ref: #8a8a8a;
+  --pop: #ffffff;
+  --pop-border: rgba(11, 11, 11, 0.12);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --s1: #257de0; /* Opus */
+  --s2: #f47230; /* Sonnet */
+  --s3: #00b894; /* Haiku */
+  --radius: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0b0b0b;
+    --panel: #191919;
+    --fg: #efefef;
+    --muted: #9c9c9c;
+    --line: #303030;
+    --grid: #303030;
+    --axis: #474747;
+    --ref: #8a8a8a;
+    --pop: #232323;
+    --pop-border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.5; }
+.cz { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+
+.cz-lang { display: flex; justify-content: flex-end; gap: 4px; }
+.cz-lang button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 6px; cursor: pointer; }
+.cz-lang button[aria-pressed="true"] { color: var(--fg); border-color: var(--axis); font-weight: 600; }
+
+.cz-title { font-size: clamp(24px, 4vw, 34px); font-weight: 600; line-height: 1.2; margin: 0; }
+.cz-lede { font-size: 16px; margin: 10px 0 0; max-width: 75ch; }
+.cz-lede b { font-weight: 600; }
+.cz-sub { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+
+.cz-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-width: 0; }
+.cz-card h2 { font-size: 18px; font-weight: 600; margin: 0; }
+.cz-h3 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.cz-note { color: var(--muted); font-size: 13px; margin: 4px 0 14px; max-width: 85ch; }
+
+.cz-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.cz-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.cz-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.cz-k { display: inline-block; flex: none; }
+.cz-k-fill { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.cz-k-hollow { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); }
+.cz-k-line { width: 18px; height: 0; border-top: 2px dashed var(--ref); }
+
+.cz-chart { position: relative; min-height: 320px; }
+.cz-chart-map { min-height: 360px; }
+.cz-chart-ratio { min-height: 420px; }
+.cz-chart svg { display: block; overflow: visible; font-family: var(--font); }
+.cz-tick { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cz-end, .cz-val { fill: var(--fg); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cz-gridline { stroke: var(--grid); stroke-width: 1; }
+.cz-baseline { stroke: var(--axis); stroke-width: 1; }
+.cz-cross { stroke: var(--ref); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.cz-dot { stroke: var(--panel); stroke-width: 2; pointer-events: none; }
+.cz-path { fill: none; stroke-width: 1.5; opacity: 0.45; pointer-events: none; }
+.cz-frontier { fill: none; stroke: var(--ref); stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+.cz-pt { stroke-width: 2; pointer-events: none; }
+.cz-ptlbl { fill: var(--fg); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .cz-bar { transition: opacity 0.2s ease-out; } }
+
+.cz-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--pop); border: 1px solid var(--pop-border); box-shadow: var(--shadow); border-radius: 8px; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+.cz-tip[hidden] { display: none; }
+.cz-tip-h { color: var(--muted); margin-bottom: 4px; }
+.cz-tip-row { display: flex; align-items: center; gap: 8px; line-height: 1.6; }
+.cz-tip-row b { margin-left: auto; padding-left: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.cz-recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.cz-rec { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cz-rec h3 { font-size: 15px; font-weight: 600; margin: 0; }
+.cz-rec p { margin: 0; }
+.cz-rec-ex, .cz-rec-why { color: var(--muted); font-size: 13px; }
+.cz-rec .cz-rec-pick { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 17px; font-weight: 600; }
+.cz-rec-stats { font-size: 13px; font-variant-numeric: tabular-nums; }
+.cz-rec-avoid { grid-column: 1 / -1; }
+.cz-rec-avoid ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+
+.cz-table-wrap { overflow-x: auto; }
+.cz-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cz-table th, .cz-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.cz-table th { font-weight: 600; color: var(--muted); font-size: 12px; }
+.cz-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cz-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.cz-list b { font-weight: 600; }
+
+.cz-notes summary { cursor: pointer; font-weight: 600; }
+.cz-notes dl { margin: 10px 0 0; font-size: 13px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.cz-notes dt { font-weight: 600; }
+.cz-notes dd { margin: 0; color: var(--muted); }
+.cz-notes a, .cz-foot a { color: inherit; }
+.cz-foot { color: var(--muted); font-size: 12px; }
+@media (max-width: 560px) {
+  .cz-notes dl { grid-template-columns: 1fr; }
+  .cz-notes dd { margin-bottom: 6px; }
+}

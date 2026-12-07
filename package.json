@@ -1,0 +1,11 @@
+{
+  "name": "claude-effort-compare",
+  "private": true,
+  "type": "module",
+  "description": "Claude 5.5 (Opus, Sonnet, Haiku): effort seviyesine göre zekâ, maliyet ve hız / intelligence, cost and speed by effort level",
+  "scripts": {
+    "fetch": "node scripts/fetch-aa.mjs",
+    "screenshots": "python scripts/screenshots.py"
+  },
+  "license": "MIT"
+}
