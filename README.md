@@ -1,102 +1,102 @@
-# Claude 5.5: effort seviyesine göre zekâ, maliyet ve hız
+# Claude 5.5: intelligence, cost and speed by effort level
 
-**Türkçe** · [English](README.en.md)
+**English** · [Türkçe](README.tr.md)
 
-Claude Opus 5.5, Sonnet 5.5 ve Haiku 5.5'in beş effort seviyesinde (low, medium, high, xhigh, max) ne kadar zeki, ne kadar pahalı ve ne kadar hızlı olduğunu yan yana gösteren küçük bir sayfa. Amaç, "hangi işte hangi model, hangi effort" sorusuna rakamla cevap vermek.
+A small page that puts Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 side by side at all five effort levels (low, medium, high, xhigh, max): how smart each one is, what it costs and how fast it answers. The goal is to answer "which model, at which effort, for which job" with numbers.
 
-**Canlı sayfa:** https://yyusufak.github.io/claude-effort-compare/ (fareyle grafiklerin üstüne gelince değerler görünür; sağ üstten dil değişir)
+**Live page:** https://yyusufak.github.io/claude-effort-compare/?lang=en (hover the charts to see values; switch language at the top right)
 
-Veri: [Artificial Analysis](https://artificialanalysis.ai) Intelligence Index v5, ücretsiz Data API, 7 Aralık 2026.
+Data: [Artificial Analysis](https://artificialanalysis.ai) Intelligence Index v5, free Data API, 7 December 2026.
 
-## Kısa sonuç
+## In short
 
-- **En zeki:** Opus 5.5 Max, 59 puan. Görev başı $10,04, cevabın başlaması ~5 dakika.
-- **En mantıklı üst seviye:** Opus 5.5 XHigh. 58 puan, görev başı $6,05, cevap ~1 dakikada başlıyor.
-- **Sonnet 5.5 Max'ı seçme:** Opus 5.5 XHigh ondan hem daha ucuz hem daha zeki.
-- **Haiku 5.5 çok ucuz:** Max'ta bile görev başı $0,41. Puanı 37'de kalıyor.
-- **Effort yazma hızını değiştirmiyor, bekleme süresini değiştiriyor:** Low'da cevap birkaç saniyede başlıyor, Max'ta 3–5 dakika sürüyor.
+- **Smartest:** Opus 5.5 Max, 59 points. $10.04 per task, and the answer takes ~5 minutes to start.
+- **Most sensible top option:** Opus 5.5 XHigh. 58 points, $6.05 per task, the answer starts in ~1 minute.
+- **Skip Sonnet 5.5 Max:** Opus 5.5 XHigh is both cheaper and smarter.
+- **Haiku 5.5 is very cheap:** $0.41 per task even at Max. Its score tops out at 37.
+- **Effort changes the wait, not the writing speed:** at Low the answer starts within seconds; at Max it takes 3–5 minutes.
 
-## Ne zaman hangisi?
+## Which one when?
 
-![Ne zaman hangisi](docs/img/tr/ne-zaman.png)
+![Which one when](docs/img/en/ne-zaman.png)
 
-## Grafikler
+## Charts
 
-### Zekâ puanı
+### Intelligence score
 
-![Zekâ puanı](docs/img/tr/zeka.png)
+![Intelligence score](docs/img/en/zeka.png)
 
-### Görev başı maliyet
+### Cost per task
 
-![Görev başı maliyet](docs/img/tr/maliyet.png)
+![Cost per task](docs/img/en/maliyet.png)
 
-### Hız: cevabın başlaması için bekleme
+### Speed: waiting for the answer to start
 
-![Hız](docs/img/tr/hiz.png)
+![Speed](docs/img/en/hiz.png)
 
-### Zekâ–maliyet haritası
+### Intelligence vs cost map
 
-Sol üst en iyisi. Kesikli çizgi verimli sınır: dolu noktalardan daha ucuz ve en az onlar kadar zeki başka seçenek yok.
+Top left is best. The dashed line is the efficient frontier: nothing is cheaper than a filled dot and at least as smart.
 
-![Zekâ–maliyet haritası](docs/img/tr/harita.png)
+![Intelligence vs cost map](docs/img/en/harita.png)
 
-### Puan başına maliyet
+### Cost per point
 
-![Puan başına maliyet](docs/img/tr/oran.png)
+![Cost per point](docs/img/en/oran.png)
 
-### Mantıklı seçenekler
+### Sensible options
 
-![Mantıklı seçenekler](docs/img/tr/mantikli.png)
+![Sensible options](docs/img/en/mantikli.png)
 
-## Rakamlar ne anlama geliyor?
+## What the numbers mean
 
-| Ölçü | Anlamı |
+| Measure | Meaning |
 |---|---|
-| Zekâ puanı | Artificial Analysis Intelligence Index: akıl yürütme, kod, bilgi ve ajan görevlerinden oluşan testlerin birleşik puanı. |
-| Görev başı maliyet | Artificial Analysis'in testi çalıştırırken ödediği tutarın görev başına ortalaması. Giriş, çıkış ve düşünme tokenları dahil, liste fiyatıyla. |
-| İlk cevap | İstek gönderildikten sonra cevabın ilk tokenı gelene kadar geçen ortalama süre. Düşünme süresi buna dahil. |
-| Token/sn | Cevap başladıktan sonraki yazma hızı. |
-| Effort | API'de `output_config.effort` ile seçilir. Varsayılan: Opus 5.5 ve Haiku 5.5'te medium, Sonnet 5.5'te high. |
+| Intelligence score | Artificial Analysis Intelligence Index: a combined score from tests covering reasoning, code, knowledge and agentic tasks. |
+| Cost per task | What Artificial Analysis paid to run the tests, averaged per task. Input, output and reasoning tokens at list price. |
+| First answer | Average time from sending the request until the first answer token arrives, thinking time included. |
+| Tokens/s | Writing speed once the answer has started. |
+| Effort | Set in the API with `output_config.effort`. Default: medium on Opus 5.5 and Haiku 5.5, high on Sonnet 5.5. |
 
-**Sınırlar:** Bunlar Artificial Analysis'in test görevleri. Senin işinde tutar ve süre farklı çıkar: prompt uzunluğu, önbellek (cache) ve indirimler sonucu değiştirir. Sıralama ise genelde aynı kalır.
+**Limits:** these are the Artificial Analysis test tasks. Your own cost and time will differ, because prompt length, caching and discounts all change them. The ranking usually holds.
 
-## Kendin çalıştır
+## Run it yourself
 
-Sayfa tek bir statik HTML dosyası, kurulum istemez. `index.html`'yi tarayıcıda açman yeter.
+The page is a single static HTML file with nothing to install. Open `index.html` in a browser.
 
-Veriyi yenilemek için:
+To refresh the data:
 
-1. [artificialanalysis.ai](https://artificialanalysis.ai) üzerinden ücretsiz API anahtarı al (günde 100 istek).
-2. Repo köküne `.env` dosyası koy: `AA_API_KEY=anahtarın` (bu dosya `.gitignore`'da, GitHub'a gitmez).
-3. Çalıştır:
+1. Get a free API key at [artificialanalysis.ai](https://artificialanalysis.ai) (100 requests a day).
+2. Put a `.env` file in the repo root: `AA_API_KEY=your-key` (it is in `.gitignore` and never reaches GitHub).
+3. Run:
 
 ```bash
-node scripts/fetch-aa.mjs          # data/claude55.json ve data/claude55.js dosyalarını yazar
-python scripts/screenshots.py      # README görüntülerini yeniden çizer (pip install playwright gerekir)
+node scripts/fetch-aa.mjs          # writes data/claude55.json and data/claude55.js
+python scripts/screenshots.py      # re-renders the README images (needs pip install playwright)
 ```
 
-**Otomatik güncelleme:** `.github/workflows/veri-guncelle.yml` her pazartesi veriyi çeker. Rakamlar değiştiyse grafikleri yeniden çizip commit eder. Çalışması için repo ayarlarında `AA_API_KEY` adında bir secret ekle (Settings → Secrets and variables → Actions).
+**Automatic updates:** `.github/workflows/veri-guncelle.yml` fetches the data every Monday. If the numbers changed, it re-renders the images and commits them. Add a repository secret named `AA_API_KEY` for it to work (Settings → Secrets and variables → Actions).
 
-## Dosyalar
+## Files
 
 ```
-index.html, style.css, app.js   sayfa (d3.js, Türkçe/İngilizce)
-data/claude55.json              veri (data/claude55.js aynı verinin sayfa için hali)
-scripts/fetch-aa.mjs            veriyi Artificial Analysis API'sinden çeker
-scripts/screenshots.py          README görüntülerini üretir
-docs/img/tr, docs/img/en        grafik görüntüleri
+index.html, style.css, app.js   the page (d3.js, Turkish/English)
+data/claude55.json              the data (data/claude55.js is the same data for the page)
+scripts/fetch-aa.mjs            fetches the data from the Artificial Analysis API
+scripts/screenshots.py          renders the README images
+docs/img/tr, docs/img/en        chart images
 ```
 
-## Benzer çalışmalar
+## Related work
 
-- [Joeysoda/model-compass](https://github.com/Joeysoda/model-compass): modelleri zekâ ve maliyete göre karşılaştıran araç.
-- [terryds/bestvaluemodel](https://github.com/terryds/bestvaluemodel): tüm modeller için zekâ–fiyat karşılaştırması.
-- [LLM Pareto frontier](https://paraplouis.github.io/llm-pareto-frontier/): modeller arası verimli sınır grafiği.
+- [Joeysoda/model-compass](https://github.com/Joeysoda/model-compass): compares models by intelligence and cost.
+- [terryds/bestvaluemodel](https://github.com/terryds/bestvaluemodel): intelligence vs price across all models.
+- [LLM Pareto frontier](https://paraplouis.github.io/llm-pareto-frontier/): efficient frontier chart across models.
 
-Bu repo daha dar bir soruya bakıyor: aynı ailede effort seviyesi değişince ne oluyor?
+This repo looks at a narrower question: what happens within one model family when the effort level changes?
 
-## Kaynak ve lisans
+## Source and license
 
-- Veri [Artificial Analysis](https://artificialanalysis.ai)'e aittir ve kaynak gösterilerek kullanılmıştır.
-- Bu proje Anthropic ya da Artificial Analysis ile bağlantılı değildir.
-- Kod [MIT](LICENSE) lisanslıdır.
+- The data belongs to [Artificial Analysis](https://artificialanalysis.ai) and is used with attribution.
+- This project is not affiliated with Anthropic or Artificial Analysis.
+- The code is [MIT](LICENSE) licensed.
