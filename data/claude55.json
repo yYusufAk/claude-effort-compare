@@ -2,7 +2,7 @@
   "source": "Artificial Analysis Data API, free tier (https://artificialanalysis.ai)",
   "attribution": "Veri / Data: Artificial Analysis — https://artificialanalysis.ai",
   "intelligence_index_version": 5,
-  "fetched_at": "2026-12-07T16:10:09.992Z",
+  "fetched_at": "2026-12-15T01:17:00.634Z",
   "rows": [
     {
       "key": "opus-low",
@@ -14,8 +14,8 @@
       "cost_per_task_usd": 0.98,
       "price_input_per_m": 4,
       "price_output_per_m": 20,
-      "output_tokens_per_s": 109,
-      "first_answer_token_s": 5.63,
+      "output_tokens_per_s": 108,
+      "first_answer_token_s": 6.48,
       "aa_url": "https://artificialanalysis.ai/models/claude-opus-5-5-low"
     },
     {
@@ -28,8 +28,8 @@
       "cost_per_task_usd": 2.45,
       "price_input_per_m": 4,
       "price_output_per_m": 20,
-      "output_tokens_per_s": 112,
-      "first_answer_token_s": 15.42,
+      "output_tokens_per_s": 107,
+      "first_answer_token_s": 19.33,
       "aa_url": "https://artificialanalysis.ai/models/claude-opus-5-5-medium"
     },
     {
@@ -42,8 +42,8 @@
       "cost_per_task_usd": 3.46,
       "price_input_per_m": 4,
       "price_output_per_m": 20,
-      "output_tokens_per_s": 109,
-      "first_answer_token_s": 25.24,
+      "output_tokens_per_s": 113,
+      "first_answer_token_s": 38.96,
       "aa_url": "https://artificialanalysis.ai/models/claude-opus-5-5-high"
     },
     {
@@ -56,8 +56,8 @@
       "cost_per_task_usd": 6.05,
       "price_input_per_m": 4,
       "price_output_per_m": 20,
-      "output_tokens_per_s": 112,
-      "first_answer_token_s": 72.44,
+      "output_tokens_per_s": 114,
+      "first_answer_token_s": 102.65,
       "aa_url": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh"
     },
     {
@@ -70,8 +70,8 @@
       "cost_per_task_usd": 10.04,
       "price_input_per_m": 4,
       "price_output_per_m": 20,
-      "output_tokens_per_s": 116,
-      "first_answer_token_s": 311.98,
+      "output_tokens_per_s": 110,
+      "first_answer_token_s": 274.49,
       "aa_url": "https://artificialanalysis.ai/models/claude-opus-5-5"
     },
     {
@@ -84,8 +84,8 @@
       "cost_per_task_usd": 0.51,
       "price_input_per_m": 2,
       "price_output_per_m": 10,
-      "output_tokens_per_s": 139,
-      "first_answer_token_s": 2.42,
+      "output_tokens_per_s": 138,
+      "first_answer_token_s": 3.71,
       "aa_url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-low"
     },
     {
@@ -98,8 +98,8 @@
       "cost_per_task_usd": 0.78,
       "price_input_per_m": 2,
       "price_output_per_m": 10,
-      "output_tokens_per_s": 137,
-      "first_answer_token_s": 4.5,
+      "output_tokens_per_s": 144,
+      "first_answer_token_s": 5.37,
       "aa_url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium"
     },
     {
@@ -112,8 +112,8 @@
       "cost_per_task_usd": 1.64,
       "price_input_per_m": 2,
       "price_output_per_m": 10,
-      "output_tokens_per_s": 139,
-      "first_answer_token_s": 9.16,
+      "output_tokens_per_s": 149,
+      "first_answer_token_s": 11.8,
       "aa_url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high"
     },
     {
@@ -126,8 +126,8 @@
       "cost_per_task_usd": 4.09,
       "price_input_per_m": 2,
       "price_output_per_m": 10,
-      "output_tokens_per_s": 139,
-      "first_answer_token_s": 27.42,
+      "output_tokens_per_s": 146,
+      "first_answer_token_s": 43.58,
       "aa_url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh"
     },
     {
@@ -140,8 +140,8 @@
       "cost_per_task_usd": 10.02,
       "price_input_per_m": 2,
       "price_output_per_m": 10,
-      "output_tokens_per_s": 142,
-      "first_answer_token_s": 256.06,
+      "output_tokens_per_s": 153,
+      "first_answer_token_s": 289.5,
       "aa_url": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
     },
     {
@@ -150,12 +150,12 @@
       "effort": "Low",
       "effort_rank": 1,
       "intelligence": 19,
-      "cost_total_usd": 39.6,
-      "cost_per_task_usd": 0.0438,
+      "cost_total_usd": 92.8,
+      "cost_per_task_usd": 0.12,
       "price_input_per_m": 0.1,
       "price_output_per_m": 0.5,
-      "output_tokens_per_s": 219,
-      "first_answer_token_s": 6.59,
+      "output_tokens_per_s": 226,
+      "first_answer_token_s": 8.12,
       "aa_url": "https://artificialanalysis.ai/models/claude-haiku-5-5-low"
     },
     {
@@ -164,12 +164,12 @@
       "effort": "Medium",
       "effort_rank": 2,
       "intelligence": 25,
-      "cost_total_usd": 72.7,
-      "cost_per_task_usd": 0.0918,
+      "cost_total_usd": 226.13,
+      "cost_per_task_usd": 0.34,
       "price_input_per_m": 0.1,
       "price_output_per_m": 0.5,
-      "output_tokens_per_s": 218,
-      "first_answer_token_s": 9.41,
+      "output_tokens_per_s": 224,
+      "first_answer_token_s": 11.79,
       "aa_url": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium"
     },
     {
@@ -178,12 +178,12 @@
       "effort": "High",
       "effort_rank": 3,
       "intelligence": 30,
-      "cost_total_usd": 121.41,
-      "cost_per_task_usd": 0.16,
+      "cost_total_usd": 425.22,
+      "cost_per_task_usd": 0.66,
       "price_input_per_m": 0.1,
       "price_output_per_m": 0.5,
-      "output_tokens_per_s": 226,
-      "first_answer_token_s": 19.17,
+      "output_tokens_per_s": 234,
+      "first_answer_token_s": 22.89,
       "aa_url": "https://artificialanalysis.ai/models/claude-haiku-5-5-high"
     },
     {
@@ -192,12 +192,12 @@
       "effort": "XHigh",
       "effort_rank": 4,
       "intelligence": 35,
-      "cost_total_usd": 192.7,
-      "cost_per_task_usd": 0.25,
+      "cost_total_usd": 709.19,
+      "cost_per_task_usd": 1.09,
       "price_input_per_m": 0.1,
       "price_output_per_m": 0.5,
-      "output_tokens_per_s": 238,
-      "first_answer_token_s": 45.83,
+      "output_tokens_per_s": 242,
+      "first_answer_token_s": 54.25,
       "aa_url": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh"
     },
     {
@@ -206,12 +206,12 @@
       "effort": "Max",
       "effort_rank": 5,
       "intelligence": 37,
-      "cost_total_usd": 339.47,
-      "cost_per_task_usd": 0.41,
+      "cost_total_usd": 1256.6,
+      "cost_per_task_usd": 1.87,
       "price_input_per_m": 0.1,
       "price_output_per_m": 0.5,
-      "output_tokens_per_s": 254,
-      "first_answer_token_s": 181.16,
+      "output_tokens_per_s": 255,
+      "first_answer_token_s": 174.54,
       "aa_url": "https://artificialanalysis.ai/models/claude-haiku-5-5"
     }
   ]
